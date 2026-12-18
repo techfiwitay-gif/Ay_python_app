@@ -1,5 +1,37 @@
 [
   {
+    "slug": "2026-12-18-copilot-cloud-visual-testing",
+    "title": "A screenshot is not a test plan for a cloud coding agent",
+    "generated_title": "A screenshot is not a test plan for a cloud coding agent",
+    "subtitle": "GitHub's Copilot cloud sessions can now interact with a sandbox desktop. Use the visual evidence to review a change, but define the behavior that must actually pass.",
+    "date": "December 18, 2026",
+    "published_at": "December 18, 2026 09:16 AM",
+    "topic": "GitHub Copilot computer use in cloud sessions",
+    "audience": "software teams, product builders, and engineering reviewers",
+    "author": "Ayotunde Oyeniyi",
+    "img_url": "/static/img/copilot-cloud-visual-testing-2026-12-18.png",
+    "image_prompt": "Original conceptual illustration of a browser form being tested inside an isolated cloud workspace, with a separate laptop and a sequence of captured frames. No product UI or logos.",
+    "image_query": "cloud sandbox visual browser testing captured frames illustration",
+    "image_source_url": "",
+    "image_credit": "Original AI-generated editorial illustration for AyNcode; conceptual artwork, not a GitHub interface or actual test capture.",
+    "body": "<p>On December 15, GitHub announced that Copilot can use desktop applications and the preinstalled browser in a cloud session. GitHub says the agent can run, test, and debug an application there and share screenshots or video for review. That is useful when a pull request changes what a person sees, but a recording of one successful click is not proof that the whole workflow works. The practical opportunity is to ask for a reproducible check, not just a convincing demo. (<a href=\"https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub's release note</a>.)</p>\n\n<h2>What the agent can see</h2>\n<p>GitHub describes the cloud environment as an isolated Linux sandbox hosted by GitHub. Computer use interacts with applications inside that sandbox, not files or applications on the developer's computer. The agent can read accessible application content or screenshots, click, type, scroll, and navigate between applications. The feature is in public preview. It is on by default in cloud sessions unless enterprise policy disables it; local computer use is off by default. These distinctions matter when a team expects the same permissions or environment everywhere. (<a href=\"https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub's capability and permission documentation</a>.)</p>\n\n<h2>Separate visual review from behavioral evidence</h2>\n<p>A screenshot can reveal a clipped button or an unreadable error message. It cannot establish that a form rejected invalid input, that a record was saved exactly once, or that a different screen size works. GitHub also warns that changing window state, timing, and nonstandard controls can lead to wrong or repeated actions. Prefer a direct API, command, or dedicated browser tool when it can produce more predictable evidence; reserve computer use for the visual or desktop step that needs it. Keep real customer data and production credentials out of the test environment.</p>\n\n<h2>A reviewable checkout example</h2>\n<p><strong>Worked example:</strong> suppose a pull request changes the validation message on a subscription form. Ask the agent to start the app with a disposable database and synthetic accounts. Have it submit an empty form, capture the resulting message, then enter valid test values and verify the confirmation. Repeat at a narrow viewport. Request the command used to start the app, the test inputs, screenshots for both states, and the automated test result. If the agent cannot reproduce a step, it should report that gap rather than treating a screenshot as a pass.</p>\n<p>For the merge decision, make the validation assertion an automated test and review the images for layout and wording. Check that the recording matches the current commit and that the test never touched a live payment service. If the visual check is flaky, record the browser, viewport, and timing before rerunning it. A human reviewer can then distinguish a real regression from a sandbox or interaction problem without having to trust the agent's summary alone.</p>\n\n<h2>Source context</h2>\n<p>The preview status, environment, and permission defaults come from GitHub's documentation. The checkout procedure and merge criteria are AyNcode's proposed evaluation, not reported benchmark results. Illustration: original AI-generated conceptual artwork; it is not a GitHub screenshot or evidence of a test run.</p>",
+    "editorial_review": {
+      "backend": "codex",
+      "sources": [
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+        "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use"
+      ],
+      "image_type": "original-ai-generated-editorial-illustration",
+      "facts_supported": true,
+      "specific_and_useful": true,
+      "sources_match_story": true,
+      "issues": [],
+      "factual_review": "Separate review checked the December 15 announcement, public preview, isolated Linux sandbox, supported surfaces, cloud and local defaults, enterprise policy, and interaction limitations against GitHub's release note and documentation. The proposed test procedure is clearly distinguished from observed results.",
+      "usefulness_review": "Provides a reproducible checkout example, specific evidence to request, a merge criterion, and guidance on when direct tools are preferable. Does not imply that screenshots prove correctness.",
+      "image_review": "Inspected raster pixels: a generic browser form and captured frames sit inside an isolated workspace with a separate laptop outside. No real product interface or logo; the article labels it conceptual illustration."
+    }
+  },
+  {
     "slug": "2026-12-12-persistent-ai-work-needs-hard-boundaries",
     "title": "Persistent AI work needs a hard boundary between effort and authority",
     "generated_title": "Persistent AI work needs a hard boundary between effort and authority",
