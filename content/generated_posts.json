@@ -1,5 +1,38 @@
 [
   {
+    "slug": "2027-01-01-qwen-audio-live-speech-task-boundaries",
+    "title": "A voice agent can talk through the wait. Your app still owns the answer.",
+    "generated_title": "A voice agent can talk through the wait. Your app still owns the answer.",
+    "subtitle": "Qwen-Audio-4-Live pairs full-duplex conversation with delegated work. For a voice product, the important choice is where results get checked before they are spoken.",
+    "date": "January 01, 2027",
+    "published_at": "January 01, 2027 09:15 AM",
+    "topic": "Qwen-Audio-4-Live full-duplex voice and delegated application tasks",
+    "audience": "voice-product developers, AI builders, and software operators",
+    "author": "Ayotunde Oyeniyi",
+    "img_url": "/static/img/qwen-audio-live-coaching-2027-01-01.png",
+    "image_prompt": "Original editorial illustration of a full-duplex voice interaction: two audio waveforms speak and listen around an application review panel. No text or logos.",
+    "image_query": "full duplex voice agent application review panel conceptual illustration",
+    "image_source_url": "",
+    "image_credit": "Original AI-generated editorial illustration for AyNcode; conceptual artwork, not a Qwen interface or audio recording.",
+    "body": "<p>QwenCloud's model-release log dates the Qwen-Audio-4 family to December 30 and lists Live, speech recognition, streaming recognition, and text-to-speech services. The interesting change for app builders is Qwen-Audio-4-Live: its documentation describes a full-duplex voice session that can keep a conversation going while an application or backend model handles a task. That makes voice more than a microphone wrapped around a request-and-wait API. It also makes the boundary between spoken conversation and consequential work an application-design decision. (<a href=\"https://docs.qwencloud.com/changelog/models\" target=\"_blank\" rel=\"noopener noreferrer\">QwenCloud model release log</a>; <a href=\"https://help.aliyun.com/en/model-studio/qwen-audio-live\" target=\"_blank\" rel=\"noopener noreferrer\">Qwen-Audio-Live documentation</a>.)</p>\n\n<h2>Conversation and task execution can overlap</h2>\n<p>In the documented flow, the live speech model can listen, respond, and let a person interrupt it. A business task can be delegated while the voice conversation continues; the user may add information, change the request, check progress, or ask to cancel. The service separates a foreground speech model from a background task path. In Client mode, your application calls its own workflow and can validate or filter the result before deciding what the speech model says. In Responses mode, Model Studio calls the configured backend model and passes its result back. The docs recommend Client mode when you already have a business API or need that application-side verification. These are service descriptions, not independent measurements of latency or conversation quality.</p>\n<p>That separation is useful, but it is not free of integration work. A real-time session needs audio transport and lifecycle handling; the guide documents WebSocket, WebRTC, and AOQ options. It also warns that transcript events can arrive through both control and media connections, so clients using both need to deduplicate by event ID. For the WebSocket example, input is 16 kHz, 16-bit mono PCM and generated audio is 24 kHz PCM. Those details can turn an apparently simple demo into a playback, synchronization, or duplicate-caption bug. (<a href=\"https://help.aliyun.com/en/model-studio/qwen-audio-live\" target=\"_blank\" rel=\"noopener noreferrer\">session and audio integration guide</a>.)</p>\n\n<h2>Choose the validation point before the voice</h2>\n<p><strong>Worked example:</strong> a speaking-coach app asks a learner to rehearse a short introduction. The live model can keep the exchange natural and let the learner interrupt. When the learner asks for feedback, the app sends the recording and a defined coaching rubric to its own analysis workflow. The application checks that the response contains feedback for the requested dimensions, such as pace and filler words, and only then returns it for spoken delivery. It should not let a free-form model response become an unsupported numeric score or a profile update without review.</p>\n<p>For this workflow, start with Client mode: the existing app owns the analysis, validation, and saved practice history. Keep the provider credential on the application server, not in the mobile client. Run a small pilot against recorded sessions with consent and synthetic accounts; compare transcript accuracy, interruption recovery, time to first audible response, and total session cost. Qwen's guide says Qwen-Audio-4-Live reports usage periodically and bills active and standby durations separately, so an open session deserves an explicit close action and a measured idle policy. The docs currently list Singapore and China (Beijing) for the Live model; verify that region and the data path suit your users before committing to production. (<a href=\"https://docs.qwencloud.com/models/qwen-audio-4-live\" target=\"_blank\" rel=\"noopener noreferrer\">model availability</a>; <a href=\"https://help.aliyun.com/en/model-studio/qwen-audio-live\" target=\"_blank\" rel=\"noopener noreferrer\">usage reporting and billing</a>.)</p>\n\n<h2>Source context</h2>\n<p>Release timing, session behavior, delegation modes, audio formats, supported regions, and usage accounting above come from QwenCloud and Alibaba Cloud documentation. The speaking-coach flow and pilot criteria are AyNcode's proposed implementation, not tested results for this model. Illustration: original AI-generated conceptual artwork, not a Qwen product screenshot.</p>",
+    "editorial_review": {
+      "backend": "codex",
+      "sources": [
+        "https://docs.qwencloud.com/changelog/models",
+        "https://help.aliyun.com/en/model-studio/qwen-audio-live",
+        "https://docs.qwencloud.com/models/qwen-audio-4-live"
+      ],
+      "image_type": "original-ai-generated-editorial-illustration",
+      "facts_supported": true,
+      "specific_and_useful": true,
+      "sources_match_story": true,
+      "issues": [],
+      "factual_review": "Separate factual review checked the December 30 model listing in QwenCloud's release log and the Qwen-Audio-Live documentation for duplex interaction, delegation behavior, Client versus Responses modes, supported transports, PCM formats, transcript-event deduplication, active/standby usage accounting, and listed regions. Vendor descriptions are attributed; no independent quality, latency, language-coverage, or cost claims are made.",
+      "usefulness_review": "Recommends Client mode for an app that must validate coaching feedback before speaking it, keeps credentials server-side, and proposes measurable pilot checks plus explicit session closure. It names real audio and lifecycle integration risks rather than treating the model as a drop-in voice widget.",
+      "image_review": "Inspected raster pixels: paired audio waveforms indicate simultaneous listening and speaking around a central application review panel. Original conceptual artwork with no brand, interface, or claimed product evidence."
+    }
+  },
+  {
     "slug": "2026-12-18-copilot-cloud-visual-testing",
     "title": "A screenshot is not a test plan for a cloud coding agent",
     "generated_title": "A screenshot is not a test plan for a cloud coding agent",
