@@ -6,9 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="{{ meta_description|default('AyNcode is a founder-led technology studio building AI software, automation, and useful digital products.') }}">
   <meta name="author" content="AyNcode">
+  <meta name="google-adsense-account" content="ca-pub-8752752499271631">
+  {% if request.endpoint in ['get_all_posts', 'show_post', 'archive'] %}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8752752499271631"
     crossorigin="anonymous"></script>
 
+  {% endif %}
+  {% if request.endpoint in ['company', 'products', 'about', 'work_with_us', 'getreep', 'vocalframe'] %}
+  <link rel="canonical" href="https://www.ayncode.com{{ request.path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AyNcode">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description|default('Explore apps from AyNcode.') }}">
+  <meta property="og:url" content="https://www.ayncode.com{{ request.path }}">
+  <meta property="og:image" content="https://www.ayncode.com/static/img/{{ share_image|default('android-chrome-192.png') }}">
+  <meta name="twitter:card" content="summary">
+  {% endif %}
   <title>{{ page_title|default("AyNcode") }}</title>
   <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
@@ -27,6 +40,7 @@
 
   <!-- Custom Styles -->
   <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/studio.css') }}" rel="stylesheet">
 </head>
 
 <body>
@@ -61,6 +75,9 @@
         <li class="nav-item">
           <a class="nav-link{% if current_path == '/contact' %} is-active{% endif %}"{% if current_path == '/contact' %} aria-current="page"{% endif %} href="{{ url_for('contact') }}">Support</a>
         </li>
+        {% if not workspace_navigation|default(false) %}
+        <li class="nav-item work-nav"><a class="nav-link" href="{{ url_for('work_with_us') }}"{% if current_path == '/work-with-us' %} aria-current="page"{% endif %}>Work with us <span aria-hidden="true">↗</span></a></li>
+        {% endif %}
         {% if is_admin %}
         <li class="nav-item">
           <a class="nav-link nav-link--quiet{% if current_path == '/admin' %} is-active{% endif %}"{% if current_path == '/admin' %} aria-current="page"{% endif %} href="{{ url_for('admin') }}">Admin</a>

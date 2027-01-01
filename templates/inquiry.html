@@ -1,0 +1,36 @@
+{% set page_title = "Work with us | AyNcode" %}
+{% set meta_description = "Discuss a software project, an automation workflow or a partnership with AyNcode." %}
+{% set hide_hero = true %}
+{% include "header.html" %}
+<main class="studio inquiry">
+  <div class="container inquiry-grid">
+    <div>
+      <p class="studio-label">Work with AyNcode</p>
+      <h1>What are you<br> <em>building?</em></h1>
+      <p class="studio-lede">Tell us who you’re building for, what gets in their way, and how you’d like us to help.</p>
+      <a class="studio-link" href="{{ url_for('contact') }}">Need help with an app? Visit support →</a>
+    </div>
+    <section class="inquiry-box" aria-label="Business inquiry">
+      {% set sent = get_flashed_messages(category_filter=['inquiry']) %}
+      {% if sent %}
+        <h2 role="status">{{ sent[0] }}</h2>
+        <a class="studio-link" href="{{ url_for('company') }}">Back to AyNcode →</a>
+      {% else %}
+        <form method="post">
+          {{ form.hidden_tag() }}
+          {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+          {% if form.csrf_token and form.csrf_token.errors %}<p role="alert">This form has expired. Reload the page and try again.</p>{% endif %}
+          {% for field in [form.name, form.email, form.topic, form.message] %}
+            {{ field.label }}
+            {% if field == form.email %}{{ field(type='email', autocomplete='email') }}
+            {% elif field == form.name %}{{ field(autocomplete='name') }}
+            {% else %}{{ field() }}{% endif %}
+            {% for issue in field.errors %}<p role="alert">{{ issue }}</p>{% endfor %}
+          {% endfor %}
+          <button class="studio-primary" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+</main>
+{% include "footer.html" %}

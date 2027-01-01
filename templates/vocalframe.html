@@ -1,3 +1,4 @@
+{% set share_image = 'vocalframe-app-icon-v205.png' %}
 {% set page_title = "VocalFrame | AyNcode" %}
 {% set hide_hero = true %}
 {% include "header.html" %}
@@ -20,34 +21,34 @@
           <div class="vocalframe-carousel-viewport" tabindex="0">
             <div class="vocalframe-carousel-track">
               <figure class="vocalframe-carousel-slide">
-                <img src="{{ url_for('static', filename='img/vocalframe-welcome.jpg') }}" alt="Welcome to VocalFrame guide displayed on a phone">
-                <figcaption>Welcome to VocalFrame</figcaption>
+                <img src="{{ url_for('static', filename='img/store/vocalframe/scripts.jpg') }}" alt="VocalFrame scripts screen">
+                <figcaption>Create or import a script</figcaption>
               </figure>
               <figure class="vocalframe-carousel-slide">
-                <img src="{{ url_for('static', filename='img/vocalframe-settings-showcase.jpg') }}" alt="VocalFrame delivery and teleprompter settings displayed on a phone">
-                <figcaption>Choose your tone and pace</figcaption>
-              </figure>
-              <figure class="vocalframe-carousel-slide">
-                <img src="{{ url_for('static', filename='img/vocalframe-record-showcase.jpg') }}" alt="VocalFrame recording screen displayed on a phone">
+                <img src="{{ url_for('static', filename='img/store/vocalframe/record.jpg') }}" alt="VocalFrame record screen">
                 <figcaption>Record with delivery cues</figcaption>
               </figure>
               <figure class="vocalframe-carousel-slide">
-                <img src="{{ url_for('static', filename='img/vocalframe-progress-showcase.jpg') }}" alt="VocalFrame progress dashboard displayed on a phone">
-                <figcaption>Review progress across takes</figcaption>
+                <img src="{{ url_for('static', filename='img/store/vocalframe/videos.jpg') }}" alt="VocalFrame videos screen">
+                <figcaption>Organize takes in folders</figcaption>
+              </figure>
+              <figure class="vocalframe-carousel-slide">
+                <img src="{{ url_for('static', filename='img/store/vocalframe/ai-script-studio.jpg') }}" alt="VocalFrame ai script studio screen">
+                <figcaption>Draft a script with AI</figcaption>
               </figure>
             </div>
           </div>
           <div class="vocalframe-carousel-controls">
             <button class="vocalframe-carousel-arrow" type="button" data-carousel-prev aria-label="Show previous screenshot"><i class="fas fa-arrow-left"></i></button>
             <div class="vocalframe-carousel-dots" aria-label="Choose a screenshot">
-              <button type="button" data-carousel-dot="0" aria-label="Show Welcome screenshot" aria-current="true"></button>
-              <button type="button" data-carousel-dot="1" aria-label="Show Settings screenshot"></button>
-              <button type="button" data-carousel-dot="2" aria-label="Show Recording screenshot"></button>
-              <button type="button" data-carousel-dot="3" aria-label="Show Progress screenshot"></button>
+              <button type="button" data-carousel-dot="0" aria-label="Show Scripts screenshot" aria-current="true"></button>
+              <button type="button" data-carousel-dot="1" aria-label="Show Recording screenshot"></button>
+              <button type="button" data-carousel-dot="2" aria-label="Show Videos screenshot"></button>
+              <button type="button" data-carousel-dot="3" aria-label="Show AI Script Studio screenshot"></button>
             </div>
             <button class="vocalframe-carousel-arrow" type="button" data-carousel-next aria-label="Show next screenshot"><i class="fas fa-arrow-right"></i></button>
           </div>
-          <p class="sr-only" data-carousel-status aria-live="polite">Screenshot 1 of 4: Welcome to VocalFrame</p>
+          <p class="sr-only" data-carousel-status aria-live="polite">Screenshot 1 of 4: Create or import a script</p>
         </div>
       </div>
     </div>

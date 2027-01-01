@@ -1,0 +1,69 @@
+{% set page_title = 'AyNcode | Travel planning and speaking practice apps' %}
+{% set meta_description = 'Plan trips with Getreep and practice speaking on camera with VocalFrame. Explore apps by AyNcode, an independent software studio founded by Ayotunde Oyeniyi.' %}
+{% set hide_hero = true %}
+{% include "header.html" %}
+{% set apps = [
+  ('Getreep', 'getreep', 'getreep/getreep-app-icon-v205.png', 'store/getreep/03-NewMap.jpg', 'Map with a daily route', 'Plan a trip', 'Keep your itinerary, tickets, maps and budget together from the first booking to the flight home.', 'iPhone and iPad'),
+  ('VocalFrame', 'vocalframe', 'vocalframe-app-icon-v205.png', 'store/vocalframe/record.jpg', 'Camera practice with a script and delivery cues', 'Practice a talk', 'Rehearse with an on-screen script, record a take and review your delivery before you present.', 'iPhone')
+] %}
+<main class="studio">
+  <section class="studio-sky">
+    <div class="container studio-intro">
+      <div class="studio-copy">
+        <p class="studio-label">Founder-led product studio</p>
+        <h1>We build software<br>that makes life<br><em>simpler.</em></h1>
+        <p class="studio-lede">Plan your next trip with Getreep. Find your voice on camera with VocalFrame.</p>
+        <div class="studio-actions">
+          <a class="studio-primary" href="#apps">Explore our apps <span aria-hidden="true">↓</span></a>
+          <a class="studio-link" href="#founder">Meet the founder <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="studio-demo">
+        <div class="studio-phones">
+          {% for name, slug, icon, image, alt, action, copy, device in apps %}
+          <a class="studio-phone" href="{{ url_for(slug) }}" aria-label="Explore {{ name }}">
+            <img src="{{ url_for('static', filename='img/'+image) }}" alt="{{ alt }}" fetchpriority="high">
+          </a>
+          {% endfor %}
+        </div>
+        <div class="studio-switch" role="group" aria-label="Show app in front" hidden>
+          {% for app in apps %}
+          <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}"><img src="{{ url_for('static', filename='img/'+app[2]) }}" alt="">{{ app[0] }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container studio-apps" id="apps" aria-label="Our apps">
+    {% for name, slug, icon, image, alt, action, copy, device in apps %}
+    <article>
+      <img src="{{ url_for('static', filename='img/'+icon) }}" alt="" width="64" height="64">
+      <div>
+        <p class="studio-label">{{ action }}</p>
+        <h2>{{ name }}</h2>
+        <p>{{ copy }}</p>
+        <div class="studio-actions">
+          <a class="store-link" href="{{ url_for(slug + '_download') }}" aria-label="Download {{ name }} on the App Store for {{ device }}"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
+          <a class="studio-link" href="{{ url_for(slug) }}">Explore {{ name }} →</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  <section id="founder">
+    <div class="container studio-founder">
+      <img src="{{ url_for('static', filename='img/ayotunde-founder-side-profile-v2.png') }}" alt="Ayotunde Oyeniyi" loading="lazy">
+      <div>
+        <p class="studio-label">Founder of AyNcode</p>
+        <h2>Ayotunde Oyeniyi</h2>
+        <p>Ayotunde built AyNcode around a simple question. Where does an everyday task get harder than it needs to be? For travelers, it’s piecing together plans across a dozen tabs. For speakers, it’s knowing how a talk sounds before there’s an audience.</p>
+        <div class="studio-actions">
+          <a class="studio-primary" href="{{ url_for('work_with_us') }}">Work with us ↗</a>
+          <a class="studio-link" href="{{ url_for('get_all_posts') }}">Read the journal →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/studio.js') }}" defer></script>
+{% include "footer.html" %}
