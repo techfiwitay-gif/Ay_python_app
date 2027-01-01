@@ -1,11 +1,4 @@
 (() => {
-  const labels = [
-    "Welcome to VocalFrame",
-    "Choose your tone and pace",
-    "Record with delivery cues",
-    "Review progress across takes",
-  ];
-
   document.querySelectorAll("[data-vocalframe-carousel]").forEach((carousel) => {
     const viewport = carousel.querySelector(".vocalframe-carousel-viewport");
     const slides = Array.from(carousel.querySelectorAll(".vocalframe-carousel-slide"));
@@ -27,7 +20,7 @@
       });
       previous.disabled = activeIndex === 0;
       next.disabled = activeIndex === slides.length - 1;
-      status.textContent = `Screenshot ${activeIndex + 1} of ${slides.length}: ${labels[activeIndex]}`;
+      status.textContent = `Screenshot ${activeIndex + 1} of ${slides.length}: ${slides[activeIndex].querySelector("figcaption").textContent}`;
     };
 
     const showSlide = (index) => {
