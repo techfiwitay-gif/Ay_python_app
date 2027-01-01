@@ -97,7 +97,8 @@ def test_adsense_verification_is_available_sitewide(client):
     for path in ("/", "/journal", "/products", "/about", "/contact", "/archive"):
         response = client.get(path)
         assert response.status_code == 200
-        assert adsense_script in response.data
+        assert b'name="google-adsense-account"' in response.data
+        assert (adsense_script in response.data) == (path in ("/journal", "/archive"))
 
     ads_txt = client.get("/ads.txt")
     assert ads_txt.status_code == 200
@@ -163,10 +164,13 @@ def test_public_pages_share_company_positioning(client):
     products_page = client.get("/products")
     contact_page = client.get("/contact")
 
-    assert b"Software" in homepage.data
-    assert b"for real work" in homepage.data
+    assert b"We build software" in homepage.data
+    assert b"/go/getreep" in homepage.data
+    assert b"/go/vocalframe" in homepage.data
+    assert b'property="og:image"' in homepage.data
     assert b"Founder-led product studio" in homepage.data
-    assert b"Built with judgment" in homepage.data
+    assert b"Ayotunde Oyeniyi" in homepage.data
+    assert b'href="/work-with-us"' in products_page.data
     assert b"Software" in about_page.data
     assert b"Software that makes complex things feel simple" in products_page.data
     assert b"How can we help?" in contact_page.data
@@ -190,13 +194,13 @@ def test_navigation_order_and_private_actions(app_module, client):
         return [item.get_text(strip=True) for item in nav.select('a, button')], nav
 
     public_labels, public_nav = nav_labels(client.get('/'))
-    assert public_labels == ['Company', 'Products', 'Journal', 'Support']
+    assert public_labels == ['Company', 'Products', 'Journal', 'Support', 'Work with us↗']
     assert public_nav.select_one('a[aria-current="page"]')["href"] == "/"
     with app_module.app.app_context():
         create_user(app_module, role='admin')
     login(client)
     private_labels, private_nav = nav_labels(client.get('/'))
-    assert private_labels == ['Company', 'Products', 'Journal', 'Support', 'Admin', 'Log Out']
+    assert private_labels == ['Company', 'Products', 'Journal', 'Support', 'Work with us↗', 'Admin', 'Log Out']
     assert private_nav.select_one('form[action="/logout"]')["method"] == "post"
 
 
@@ -763,7 +767,7 @@ def test_admin_workspace_empty_and_public_navigation(client, app_module):
     assert b'publishing-row' not in page.data
     public_page = BeautifulSoup(client.get("/products").data, "html.parser")
     assert not public_page.select(".workspace-menu-toggle, .navbar--workspace")
-    assert len(public_page.select(".navbar-nav .nav-item")) == 6
+    assert len(public_page.select(".navbar-nav .nav-item")) == 7
 
 
 def test_logged_out_admin_does_not_expose_workspace(client):
@@ -898,3 +902,27 @@ def test_contact_with_bad_smtp_credentials_does_not_crash(client, app_module, mo
 
     assert response.status_code == 200
     assert b"Contact service is temporarily unavailable" in response.data
+
+
+def test_business_inquiry(client, app_module, monkeypatch):
+    from unittest.mock import MagicMock
+    smtp = MagicMock()
+    monkeypatch.setattr(app_module, "SMTP", smtp)
+    url = "/work-with-us"
+    assert client.get(url).status_code == 200
+    data = dict(name="Renée", topic="Partnership", message="Let’s collaborate.", email="invalid")
+    assert b"Invalid email" in client.post(url, data=data).data
+    data["email"] = "hello@example.com"
+    assert client.post(url, data=data).status_code == 503
+    smtp.assert_not_called()
+    monkeypatch.setenv("GMAIL_PASSWORD", "testing")
+    monkeypatch.setenv("CONTACT_EMAIL", "studio@example.com")
+    response = client.post(url, data=data, follow_redirects=True)
+    assert b"We received your inquiry" in response.data
+    mail = smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
+    assert mail["To"] == "studio@example.com"
+    assert mail["Reply-To"] == data["email"]
+    assert data["message"] in mail.get_content()
+    app_module.app.config["WTF_CSRF_ENABLED"] = True
+    assert b"expired" in client.post(url, data=data).data
+    smtp.assert_called_once()
