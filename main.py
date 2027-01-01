@@ -3,11 +3,12 @@ from flask import Flask, Response, abort, flash, redirect, render_template, requ
 from flask_bootstrap import Bootstrap
 from flask_ckeditor import CKEditor
 from datetime import date, datetime, timedelta, timezone
+from email.message import EmailMessage
 from email.utils import parsedate_to_datetime
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import login_user, LoginManager, login_required, current_user, logout_user
-from forms import CreatePostForm, ForgotPasswordForm, GenerateArticleForm, LoginForm, LogoutForm, ResetPasswordForm
+from forms import InquiryForm, CreatePostForm, ForgotPasswordForm, GenerateArticleForm, LoginForm, LogoutForm, ResetPasswordForm
 from functools import wraps
 from models import BlogPost, DeletedGeneratedPost, LoginThrottle, Users, db
 from sqlalchemy import event, func, inspect, or_, text
@@ -1641,7 +1642,7 @@ def openclaw():
 
 @app.route('/')
 def company():
-    return render_template("about.html", logged_in=current_user.is_authenticated)
+    return render_template("studio.html", logged_in=current_user.is_authenticated)
 
 
 @app.route('/about')
@@ -1707,6 +1708,36 @@ def getreep_google_oauth_callback():
                         headers={'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'})
     return Response(status=302, headers={'Location': GETREEP_EMAIL_RETURN, 'Cache-Control': 'no-store',
                                          'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex, nofollow'})
+
+
+@app.route("/work-with-us", methods=["GET", "POST"])
+def work_with_us():
+    form = InquiryForm()
+    error = None
+    if form.validate_on_submit():
+        sender = (os.getenv("GMAIL_EMAIL") or os.getenv("MAIL_USERNAME")
+                  or os.getenv("CONTACT_EMAIL") or DEFAULT_ADMIN_EMAIL).strip()
+        password = (os.getenv("GMAIL_PASSWORD") or "").replace(" ", "").strip()
+        recipient = (os.getenv("CONTACT_EMAIL") or sender).strip()
+        if sender and password:
+            message = EmailMessage()
+            message["Subject"] = f"AyNcode inquiry | {form.topic.data}"
+            message["From"] = sender
+            message["To"] = recipient
+            message["Reply-To"] = form.email.data.strip()
+            message.set_content(f"{form.name.data} <{form.email.data}>\n\n{form.message.data}")
+            try:
+                with SMTP("smtp.gmail.com", 587, timeout=10) as smtp:
+                    smtp.starttls()
+                    smtp.login(sender, password)
+                    smtp.send_message(message)
+            except (SMTPException, OSError):
+                app.logger.warning("Business inquiry delivery failed")
+            else:
+                flash("Thanks for getting in touch. We received your inquiry.", "inquiry")
+                return redirect(url_for("work_with_us"), code=303)
+        error = "We couldn’t send your inquiry. Please try again later."
+    return render_template("inquiry.html", form=form, error=error), 503 if error else 200
 
 
 @app.route('/contact',methods=['GET','POST'])

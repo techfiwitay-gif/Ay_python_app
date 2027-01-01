@@ -65,3 +65,15 @@ class ResetPasswordForm(FlaskForm):
 
 class LogoutForm(FlaskForm):
     submit = SubmitField("Log Out")
+
+
+class InquiryForm(FlaskForm):
+    name = StringField("Your name", validators=[DataRequired(), Length(max=100)])
+    email = StringField("Email address", validators=[DataRequired(), Length(max=254), Email()])
+    topic = SelectField("What would you like to discuss?", choices=[
+        ("Product development", "Product development"),
+        ("AI and automation", "AI and automation"),
+        ("Partnership", "Partnership"),
+        ("Other", "Other"),
+    ], validators=[DataRequired()])
+    message = TextAreaField("Tell us about your idea", validators=[DataRequired(), Length(max=4000)])
