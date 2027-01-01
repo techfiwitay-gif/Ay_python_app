@@ -8,7 +8,7 @@
 .work-nav .nav-link:hover { color: white; background: #245edb; }
 .studio {
   --line: #26354c;
-  background: #070e1b;
+  background: #07111f;
   color: #f6f9ff;
   font-family: Inter, system-ui, sans-serif;
 }
@@ -25,7 +25,13 @@
   gap: 12px;
 }
 .studio-label::before { content: ""; width: 25px; height: 2px; background: #569fff; }
-.studio-sky, .inquiry {
+.studio-sky {
+  background-color: #07111f;
+  background-image: linear-gradient(rgba(39, 70, 101, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(39, 70, 101, 0.15) 1px, transparent 1px);
+  background-size: 48px 48px;
+  overflow: hidden;
+}
+.inquiry {
   overflow: hidden;
   background: radial-gradient(ellipse 46% 76% at 77% 48%, #265abe 0%, #122d61 43%, transparent 94%), #070e1b;
 }
@@ -60,20 +66,6 @@
 .studio-primary span { font-size: 1.25rem; line-height: 1; }
 .studio-primary:hover { color: white; background: #164aca; }
 .studio-link:hover { color: #9cd1ff; text-decoration: underline; text-underline-offset: 5px; }
-.studio-demo { position: relative; isolation: isolate; }
-.studio-demo::before, .studio-demo::after {
-  content: "";
-  position: absolute;
-  width: 112%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #8ebdff36;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: -1;
-}
-.studio-demo::after { width: 143%; border-color: #8ebdff1c; }
 .studio-phones { position: relative; width: min(94%, 510px); margin: auto; aspect-ratio: 1.06; }
 .studio-phone {
   position: absolute;
@@ -128,7 +120,6 @@
   .work-nav { position: absolute; right: 0; top: 10px; width: auto; }
   .navbar:not(.navbar--workspace) .navbar-nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; }
   .studio-intro, .inquiry-grid, .studio-apps, .studio-founder { grid-template-columns: 1fr; gap: 38px; max-width: 590px; padding-block: 40px; }
-  .studio-sky { background: radial-gradient(ellipse 74% 42% at 50% 73%, #265abe, transparent), #070e1b; }
   .studio h1 { font-size: clamp(2rem,10.6vw,4rem); margin-block: 16px; }
   .studio .studio-lede { font-size: 1rem; }
   .studio-actions { margin-top: 20px; gap: 14px; }
@@ -144,7 +135,6 @@
 @media (min-width: 641px) and (max-width: 880px) {
   .support-form-footer { flex-wrap: wrap; }
 }
-.studio-demo::before, .studio-demo::after { pointer-events: none; }
 
 /* Keep the App Store panels fully visible, including their headlines. */
 .getreep-hero .getreep-hero-screen {
